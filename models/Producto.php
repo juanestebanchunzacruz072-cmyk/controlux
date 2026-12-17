@@ -143,6 +143,12 @@ class Producto{
             return true;
         } catch (PDOException $e) {
             $this->conn->rollBack();
+            
+            // 23000 es el código SQLSTATE para violaciones de integridad referencial
+            if ($e->getCode() == '23000') {
+                throw new Exception("constraint_violation");
+            }
+            
             error_log("Error eliminando producto: " . $e->getMessage());
             return false;
         }

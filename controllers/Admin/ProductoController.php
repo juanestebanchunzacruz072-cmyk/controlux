@@ -212,11 +212,19 @@ class ProductoController
                     ];
                 }
             } catch (Exception $e) {
-                $_SESSION['alert'] = [
-                    'icon' => 'error',
-                    'title' => 'Error',
-                    'text' => 'Ocurrió un error al eliminar el producto.'
-                ];
+                if ($e->getMessage() === 'constraint_violation') {
+                    $_SESSION['alert'] = [
+                        'icon' => 'warning',
+                        'title' => 'No se puede eliminar',
+                        'text' => 'El producto tiene historial asociado (pedidos, ventas, etc.). Te recomendamos "Desactivarlo" usando el botón de estado.'
+                    ];
+                } else {
+                    $_SESSION['alert'] = [
+                        'icon' => 'error',
+                        'title' => 'Error',
+                        'text' => 'Ocurrió un error al eliminar el producto.'
+                    ];
+                }
             }
         }
         
